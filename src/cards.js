@@ -1,6 +1,6 @@
 import { artwork,equipment } from "./artwork.js";
 import { tag, fields, defaults } from "./core.js";
-import { esc, numeric } from "./helpers.js";
+import { esc, numeric, languageFor } from "./helpers.js";
 import { STRINGS } from "./i18n/strings.js";
 import { rcMorph } from "./in-place-redraw.js";
 import { priority, annual, gauge } from "./maintenance-math.js";
@@ -49,12 +49,12 @@ export class Card extends HTMLElement {
     if (!this.isConnected || !this.h || !this.c) return;
     const h = this.h,
       c = this.c,
-      fr = h.language?.startsWith("fr"),
-      t = (key) => STRINGS[fr ? "fr" : "en"][key] ?? STRINGS.en[key];
+      lang = languageFor(c,h),
+      t = (key) => STRINGS[lang][key] ?? STRINGS.en[key];
     const state = (k) => h.states[c[k]],
       _read = (k) => numeric(state(k)?.state);
     const fmt = (n) =>
-      new Intl.NumberFormat(fr ? "fr" : "en", {
+      new Intl.NumberFormat(lang, {
         maximumFractionDigits: 1,
       }).format(n);
     let title = c.title || t("home_maintenance"),
@@ -158,7 +158,7 @@ export class Card extends HTMLElement {
       log = [];
     }
     const money = (n) =>
-      Number(n).toLocaleString(fr ? "fr-FR" : "en-GB", {
+      Number(n).toLocaleString(lang === "en" ? "en-GB" : lang, {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       }) +

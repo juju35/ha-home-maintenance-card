@@ -35,5 +35,6 @@ export default {
   "interval_days_or_units": "Intervalle (jours ou unités)",
   "optional_cumulative_meter": "Compteur cumulatif (facultatif)",
   "last_meter_reading": "Index au dernier entretien",
-  "title": "Titre"
+  "title": "Titre",
+  "language": "Langue"
 };

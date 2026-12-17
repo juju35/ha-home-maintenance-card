@@ -35,5 +35,6 @@ export default {
   "interval_days_or_units": "Interval (days or units)",
   "optional_cumulative_meter": "Optional cumulative meter",
   "last_meter_reading": "Last meter reading",
-  "title": "Title"
+  "title": "Title",
+  "language": "Language"
 };

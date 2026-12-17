@@ -10,9 +10,11 @@
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
 <!-- ha-marketplace:exclude-end -->
 
-<p align="center"><img src="images/icon.svg" alt="Home Maintenance Card" width="120"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/images/icon.svg" alt="Home Maintenance Card" width="120"></p>
 
 Rank service tasks by elapsed time, meter usage or remaining filter life with an illustrated Lovelace card for Home Assistant. Record confirmed service actions in dedicated Home Assistant helpers. Track parts, export the local log and compare annual costs with a budget.
+
+A single date helper can track a ventilation filter. Add cumulative meters, remaining-life sensors and separate service helpers to manage several appliances in the same card.
 
 [![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-home-maintenance-card&category=plugin)
 
@@ -20,23 +22,28 @@ Rank service tasks by elapsed time, meter usage or remaining filter life with an
 |---|---|---|
 | [Home Maintenance](#home-maintenance) | `custom:home-maintenance-card` | Rank service tasks by elapsed time, meter usage or remaining filter life. |
 
-| Light | Dark |
+| Home Maintenance Card | Home Maintenance Card (dark) |
 |---|---|
-| <img src="screenshots/card.png" alt="card light" width="400"> | <img src="screenshots/card-dark.png" alt="card dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/card.png" alt="Home Maintenance" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/card-dark.png" alt="Home Maintenance, dark" width="400"> |
 
 ## Features
 
-- Rank service tasks by elapsed time, meter usage or remaining filter life.
-- Record confirmed service actions in dedicated Home Assistant helpers.
-- Track parts, export the local log and compare annual costs with a budget.
-- Illustrated header, status pill, responsive tiles, light and dark themes.
-- Visual editor and YAML configuration. English and French are bundled.
+- **Illustrated 90 px header** with a toolbox gauge for the most urgent item and a separate illustration for each equipment type.
+- **Three tracking modes** using calendar days, cumulative meter differences or remaining filter life.
+- **Service queue** sorted by the fraction of the interval consumed, including overdue tasks.
+- **Confirmed service action** showing the target helper or reset button and the amount recorded.
+- **Parts and expenses** with references, annual totals, remaining budget and JSON export of the local log.
+- **Visual editor**, YAML configuration, light and dark themes, narrow layouts and [22 languages](#translations).
 
 ## Supported integrations
 
-- Date and number helpers
-- Cumulative sensors
-- Filter reset buttons
+| Integration | What the cards use |
+|---|---|
+| [Input datetime](https://www.home-assistant.io/integrations/input_datetime/) | Store the last service date in a dedicated date helper. |
+| [Input number](https://www.home-assistant.io/integrations/input_number/) | Store a baseline or enter a cumulative meter manually. |
+| [Sensor](https://www.home-assistant.io/integrations/sensor/) | Read running hours, consumption, cycle counts, area or remaining filter life. |
+| [Button](https://www.home-assistant.io/integrations/button/) | Optional dedicated filter reset command. |
+| [Input button](https://www.home-assistant.io/integrations/input_button/) | Optional reset trigger for a user-defined automation. |
 
 ## Prerequisites
 
@@ -47,49 +54,45 @@ Home Assistant 2024.8 or later. A dedicated date helper, a cumulative meter with
 
 ### Via the Marketplace (recommended)
 
-After the first release, add [juju35/ha-home-maintenance-card](https://github.com/juju35/ha-home-maintenance-card) as a custom **Dashboard** repository in the Marketplace or HACS. Install **Home Maintenance Card** and reload your browser.
+Once a release is available, use the button below to add the repository.
+
+[![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-home-maintenance-card&category=plugin)
+
+Then click **Install**, and reload your browser when the Marketplace asks you to.
+
+You can also add it by URL.
+
+1. Open **Settings → Marketplace → Add from link** (top right, requires a GitHub account connected)
+2. Add `https://github.com/juju35/ha-home-maintenance-card` — Type: **Dashboard**
+3. Open **Home Maintenance Card** and click **Install**
+4. Clear your browser cache and refresh
+
+The Marketplace registers `/local/community/ha-home-maintenance-card/home-maintenance-card.js` for you.
 
 ### Manual
 
-1. Download `home-maintenance-card.js` from the [latest release](https://github.com/juju35/ha-home-maintenance-card/releases/latest) or build it locally following [Development](#development).
-2. Copy the file to `/config/www/`.
-3. Add `/local/home-maintenance-card.js` as a JavaScript module under **Settings → Dashboards → Resources**.
-4. Reload the browser and open the dashboard card picker.
+Before the first release, follow [Development](#development) and use the contents of `dist/` in step 2.
+
+1. Download `home-maintenance-card.js` and the `home-maintenance-card.i18n.*.js` translation files from the [latest release](https://github.com/juju35/ha-home-maintenance-card/releases/latest)
+2. Copy them all to `/config/www/` (without the translation files, the cards show in English)
+3. Go to **Settings → Dashboards → Resources** → Add resource:
+   - URL: `/local/home-maintenance-card.js`
+   - Type: **JavaScript Module**
+4. Clear your browser cache and refresh
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
-### Home Maintenance
+Use the visual editor for the main settings or paste a YAML example into the dashboard code editor. Replace the example entity IDs with your own.
 
 ```yaml
+# Minimal
 type: custom:home-maintenance-card
-title: VMC
-last: input_datetime.vmc_service
-interval: 90
+last: input_datetime.ventilation_cleaned
 ```
 
-| Option | Meaning and default |
-|---|---|
-| `title` | Optional heading |
-| `items` | Equipment list, one object per task |
-| `name` | Label for a list entry |
-| `kind` | Equipment illustration key |
-| `last` | Date helper for the last service |
-| `interval` | Service interval in days or meter units (90) |
-| `usage` | Cumulative meter or manual number helper |
-| `baseline` | Number helper for the last service reading |
-| `unit` | Meter unit override |
-| `remaining` | Sensor with remaining filter life in percent |
-| `reset` | Dedicated filter reset button |
-| `reference` | Consumable part number |
-| `cost` | Expense per service (0) |
-| `budget` | Annual spending target |
-| `currency` | Display currency (Home Assistant currency or EUR) |
-| `journal` | Stable ID for the local log |
-
-## Equipment register
-
 ```yaml
+# Full example — Date, meter and filter modes
 type: custom:home-maintenance-card
 journal: household
 budget: 360
@@ -116,19 +119,50 @@ items:
     cost: 38
 ```
 
-Items inherit card defaults. Use a separate helper per item. Percentage remaining (0–100) takes precedence. Only assign a dedicated filter reset button. The confirmation identifies the exact helper or reset button. Without one, the item is read-only. Usage can be a manually edited input_number. Sort order is elapsed fraction, including overdue items, then missing readings.
+### Home Maintenance
 
-Illustration keys: ventilation, ac, pellet, softener, vacuum, purifier, coffee, osmosis, pool. Use cumulative hours for AC or pool, mass for pellets, regeneration count for softeners, area for vacuums or volume for osmosis. Use one consistent currency per journal.
+| Option | Default | Description |
+|---|---|---|
+| `title` | Localized card name | Optional heading |
+| `items` | — | Equipment list, one object per task |
+| `name` | — | Label for a list entry |
+| `kind` | — | Equipment illustration key |
+| `last` | — | Date helper for the last service |
+| `interval` | 90 | Service interval in days or meter units |
+| `usage` | — | Cumulative meter or manual number helper |
+| `baseline` | — | Number helper for the last service reading |
+| `unit` | — | Meter unit override |
+| `remaining` | — | Sensor with remaining filter life in percent |
+| `reset` | — | Dedicated filter reset button |
+| `reference` | — | Consumable part number |
+| `cost` | 0 | Expense per service |
+| `budget` | — | Annual spending target |
+| `currency` | HA currency or EUR | Display currency |
+| `journal` | Set of helpers | Stable ID for the local log |
+| `language` | Auto | Override the Home Assistant language. See [Translations](#translations). |
 
-The annual total covers costs entered by successful card actions in this browser profile and HA user. The optional journal ID keeps the log stable when adding devices. Without it, the set of helpers identifies the register. Export JSON before clearing site data or changing journals. The log does not include manual changes made elsewhere. Helper values remain in Home Assistant.
+### Equipment types
+
+| `kind` | Measure | Example unit |
+|---|---|---|
+| `ventilation` | Time since cleaning | days |
+| `ac` | Compressor runtime | h |
+| `pellet` | Pellets consumed | kg |
+| `softener` | Regenerations | cycles |
+| `vacuum` | Area cleaned | m² |
+| `purifier` | Remaining filter life | % |
+| `coffee` | Drinks prepared | cups |
+| `osmosis` | Filtered water | L |
+| `pool` | Pump runtime | h |
 
 ## Screenshots
 
-Additional views with simulated data.
+### Home Maintenance
 
 | Light | Dark |
 |---|---|
-| <img src="screenshots/card-narrow.png" alt="card-narrow light" width="400"> | <img src="screenshots/card-narrow-dark.png" alt="card-narrow dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/card.png" alt="Home Maintenance" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/card-dark.png" alt="Home Maintenance, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/card-narrow.png" alt="Home Maintenance narrow" width="280"> | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/card-narrow-dark.png" alt="Home Maintenance narrow, dark" width="280"> |
 
 ## How it works
 
@@ -143,33 +177,70 @@ baseline: input_number.filter_last_service_hours
 
 Initialize the number helper with the previous reading and allow a sufficient range and precision. A reset meter requires manual baseline correction. Usage takes precedence over date mode. After confirmation the button writes today's date or the current meter reading to the dedicated helper. History depends on Home Assistant Recorder.
 
+Items inherit card defaults. Use a separate helper per item. Percentage remaining (0–100) takes precedence. Only assign a dedicated filter reset button. The confirmation identifies the exact helper or reset button. Without one, the item is read-only. Usage can be a manually edited input_number. Sort order is elapsed fraction, including overdue items, then missing readings.
+
+Illustration keys: ventilation, ac, pellet, softener, vacuum, purifier, coffee, osmosis, pool. Use cumulative hours for AC or pool, mass for pellets, regeneration count for softeners, area for vacuums or volume for osmosis. Use one consistent currency per journal.
+
+The annual total covers costs entered by successful card actions in this browser profile and HA user. The optional journal ID keeps the log stable when adding devices. Without it, the set of helpers identifies the register. Export JSON before clearing site data or changing journals. The log does not include manual changes made elsewhere. Helper values remain in Home Assistant.
+
 ## Development
 
-Use Node.js 22. The build reads the module order from `src/index.js` and creates `dist/home-maintenance-card.js`. Generated files stay out of Git.
-
-```sh
+```bash
 npm ci
-npm run check
-npm test
+npm run build        # bundles src/ into dist/home-maintenance-card.js (+ one translation file per language)
+npm run check        # builds and checks the card (run in CI)
+npm test             # unit tests (node --test)
 npx playwright install chromium
-npm run screenshots
+npm run screenshots  # renders mock states in both themes
 python3 scripts/check_screenshots.py
 ```
 
-Set `CHROME_CHANNEL=chrome` to use an installed Chrome browser. The screenshots use local mock states only.
+The ES modules are listed in [src/index.js](src/index.js). [scripts/bundle.mjs](scripts/bundle.mjs) assembles the dashboard resource and [scripts/i18n-split.mjs](scripts/i18n-split.mjs) generates the language files. The browser only requests the translation it needs. CI builds the files from source. Generated `dist/` files stay out of Git.
 
 ### Releasing
 
-Keep the version in package.json, package-lock.json and CHANGELOG.md aligned. Attach the built JavaScript file to the matching GitHub release.
+1. Update the version in `package.json` and `package-lock.json`.
+2. Document the version in [CHANGELOG.md](CHANGELOG.md).
+3. Run the checks and attach `home-maintenance-card.js` and all 21 `home-maintenance-card.i18n.*.js` files to the matching release.
 
 ## Translations
 
-| Language | Source |
-|---|---|
-| English | [en.js](src/i18n/en.js) |
-| Français | [fr.js](src/i18n/fr.js) |
+The cards auto-detect the language from your Home Assistant settings. They use the full locale when translated (`sr-Latn`), otherwise its base language (`fr-FR` → `fr`, `pt-BR` → `pt`, European Portuguese), otherwise English. The following languages are supported.
 
-Use the same keys in each dictionary and register new languages in [strings.js](src/i18n/strings.js).
+| Language | Code |
+|---|---|
+| English | `en` |
+| Français | `fr` |
+| Deutsch | `de` |
+| Español | `es` |
+| Српски | `sr` |
+| Srpski (latinica) | `sr-Latn` |
+| Italiano | `it` |
+| Nederlands | `nl` |
+| Português (European, including `pt-BR`) | `pt` |
+| Polski | `pl` |
+| Română | `ro` |
+| Dansk | `da` |
+| Svenska | `sv` |
+| Български | `bg` |
+| Русский | `ru` |
+| Українська | `uk` |
+| Magyar | `hu` |
+| Slovenčina | `sk` |
+| Čeština | `cs` |
+| Slovenščina | `sl` |
+| Latviešu | `lv` |
+| Ελληνικά | `el` |
+
+Set `language` in YAML or the visual editor to override the dashboard language.
+
+```yaml
+type: custom:home-maintenance-card
+last: input_datetime.ventilation_cleaned
+language: fr
+```
+
+Contributions for additional languages are welcome!
 
 ## Credits
 
