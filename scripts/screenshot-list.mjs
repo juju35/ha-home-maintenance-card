@@ -14,3 +14,8 @@ export const shots = [
     dark: true,
   },
 ];
+
+export const gifs = [
+  { type: "home-maintenance-card", width: 460, file: "maintenance", dark: false, scene: false },
+  { type: "home-maintenance-card", width: 460, file: "maintenance-dark", dark: true, scene: false },
+];

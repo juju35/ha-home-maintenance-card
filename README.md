@@ -164,6 +164,12 @@ items:
 | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/card.png" alt="Home Maintenance" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/card-dark.png" alt="Home Maintenance, dark" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/card-narrow.png" alt="Home Maintenance narrow" width="280"> | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/card-narrow-dark.png" alt="Home Maintenance narrow, dark" width="280"> |
 
+### Animations
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/maintenance.gif" alt="Home Maintenance animated" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/maintenance-dark.gif" alt="Home Maintenance animated, dark" width="400"> |
+
 ## How it works
 
 Create a dedicated date helper with a date and no time, and initialize it to the last service date. Calendar days use the Home Assistant time zone. Use whole days.
