@@ -36,5 +36,8 @@ export default {
   "optional_cumulative_meter": "Незадължителен общ брояч",
   "last_meter_reading": "Последно показание",
   "title": "Заглавие",
-  "language": "Език"
+  "language": "Език",
+  "verify_service": "Проверете обслужването в Home Assistant преди запис на разхода.",
+  "keep_cost": "Запиши разхода",
+  "discard_cost": "Отхвърли разхода"
 };

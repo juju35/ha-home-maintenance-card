@@ -1,4 +1,10 @@
-import { artwork,equipment } from "./artwork.js";
+import {
+  readJournal,
+  resolveEntry,
+  recordService,
+  withJournalLock,
+} from "./journal.js";
+import { artwork, equipment } from "./artwork.js";
 import { tag, fields, defaults } from "./core.js";
 import { esc, numeric, languageFor } from "./helpers.js";
 import { STRINGS } from "./i18n/strings.js";
@@ -38,18 +44,21 @@ export class Card extends HTMLElement {
     this.draw();
   }
   connectedCallback() {
+    this.onStorage = () => this.draw();
+    window.addEventListener("storage", this.onStorage);
     this.timer = setInterval(() => this.draw(), 60000);
     this.draw();
   }
   disconnectedCallback() {
     clearInterval(this.timer);
+    window.removeEventListener("storage", this.onStorage);
   }
 
   draw() {
     if (!this.isConnected || !this.h || !this.c) return;
     const h = this.h,
       c = this.c,
-      lang = languageFor(c,h),
+      lang = languageFor(c, h),
       t = (key) => STRINGS[lang][key] ?? STRINGS.en[key];
     const state = (k) => h.states[c[k]],
       _read = (k) => numeric(state(k)?.state);
@@ -121,21 +130,13 @@ export class Card extends HTMLElement {
     if (x) {
       progress = x.progress;
       color = x.left <= 0 ? "#d45c50" : progress >= 0.8 ? "#cb9021" : color;
-      headline =
-        x.left <= 0
-          ? t("service_due")
-          : `${fmt(x.left)} ${lead.unit}`;
+      headline = x.left <= 0 ? t("service_due") : `${fmt(x.left)} ${lead.unit}`;
       note =
         lead.name +
         " · " +
-        (x.left <= 0
-          ? t("interval_reached")
-          : t("next_service"));
+        (x.left <= 0 ? t("interval_reached") : t("next_service"));
       rows = [
-        [
-          t("usage"),
-          `${fmt(x.elapsed)} / ${fmt(lead.interval)} ${lead.unit}`,
-        ],
+        [t("usage"), `${fmt(x.elapsed)} / ${fmt(lead.interval)} ${lead.unit}`],
         [
           t("due_now"),
           String(items.filter((item) => item.x?.left <= 0).length),
@@ -151,8 +152,7 @@ export class Card extends HTMLElement {
     let log = [],
       storage = true;
     try {
-      log = JSON.parse(localStorage.getItem(key) || "[]");
-      if (!Array.isArray(log)) throw Error();
+      log = readJournal(localStorage, key);
     } catch {
       storage = false;
       log = [];
@@ -164,25 +164,35 @@ export class Card extends HTMLElement {
       }) +
       " " +
       (c.currency || h.config.currency || "EUR");
-    const spent = annual(log, date.slice(0, 4));
-    rows.push([t("year_to_date"), money(spent)]);
+    const pending = log.filter((row) => row.pending);
+    const confirmed = log.filter((row) => !row.pending);
+    const spent = annual(confirmed, date.slice(0, 4));
+    rows.push([t("year_to_date"), storage ? money(spent) : "—"]);
     if (c.budget != null)
-      rows.push([t("budget_left"), money(c.budget - spent)]);
+      rows.push([t("budget_left"), storage ? money(c.budget - spent) : "—"]);
     action = items
       .map(
         ({ r, i, name, x, unit, writable, target }) => `<section class="panel">
 <div class="line">${equipment(r.kind)}<b>${esc(name)}</b><span>${x ? `${Math.round(x.progress * 100)} %` : "—"}</span></div>
 <div class="track"><i style="width:${100 * (x?.progress || 0)}%;background:${x?.left <= 0 ? "#dc2626" : x?.progress >= 0.8 ? "#d97706" : "#369974"}"></i></div>
 <div class="line"><span>${!x ? t("missing_or_invalid_reading") : x.left <= 0 ? t("due") : `${t("left") + fmt(x.left)} ${esc(unit)}`}</span><span>${r.reference ? `${esc(r.reference)} · ` : ""}${esc(money(r.cost || 0))}</span></div>
-${x && writable && h.states[target] ? `<button data-index="${i}">${t("mark_serviced")}</button>` : x ? t("configure_a_helper_or_reset_button") : ""}</section>`,
+${x && writable && h.states[target] ? `<button data-index="${i}" ${!storage || pending.some((row) => row.target === target) ? "disabled" : ""}>${t("mark_serviced")}</button>` : x ? t("configure_a_helper_or_reset_button") : ""}</section>`,
       )
       .join("");
-    action += `<details><summary>${t("local_history")} · ${log.length}</summary>${log.map((entry) => `<div class="line"><span>${esc(entry.date)} · ${esc(entry.name)} · ${esc(entry.reference)}</span><b>${esc(money(entry.cost))}</b></div>`).join("")}${log.length ? `<button data-export>${t("export_json")}</button>` : ""}</details>`;
+    action += pending
+      .map(
+        (
+          entry,
+        ) => `<section class="panel" role="status"><b>${t("verify_service")}</b>
+    <div class="line"><span>${esc(entry.date)} · ${esc(entry.name)}</span><b>${esc(money(entry.cost))}</b></div>
+    <div class="minor">${esc(entry.target)}</div>
+    <button data-keep="yes" data-record="${esc(entry.id)}">${t("keep_cost")}</button>
+    <button data-keep="no" data-record="${esc(entry.id)}">${t("discard_cost")}</button></section>`,
+      )
+      .join("");
+    action += `<details><summary>${t("local_history")} · ${confirmed.length}</summary>${confirmed.map((entry) => `<div class="line"><span>${esc(entry.date)} · ${esc(entry.name)} · ${esc(entry.reference)}</span><b>${esc(money(entry.cost))}</b></div>`).join("")}${log.length ? `<button data-export>${t("export_json")}</button>` : ""}</details>`;
     if (!storage || this.logFailed)
-      action +=
-        "<footer>" +
-        t("local_log_unavailable") +
-        "</footer>";
+      action += "<footer>" + t("local_log_unavailable") + "</footer>";
     const night =
       h.themes?.darkMode ?? matchMedia("(prefers-color-scheme: dark)").matches;
     const status = x
@@ -220,6 +230,28 @@ ${x && writable && h.states[target] ? `<button data-index="${i}">${t("mark_servi
         link.click();
         setTimeout(() => URL.revokeObjectURL(link.href), 1000);
       };
+    for (const button of this.shadowRoot.querySelectorAll("[data-record]")) {
+      button.onclick = async () => {
+        const keep = button.dataset.keep === "yes";
+        if (
+          this.busy ||
+          !window.confirm(t(keep ? "keep_cost" : "discard_cost") + " ?")
+        )
+          return;
+        this.busy = true;
+        try {
+          await withJournalLock(key, () =>
+            resolveEntry(localStorage, key, button.dataset.record, keep),
+          );
+          this.logFailed = false;
+        } catch {
+          this.logFailed = true;
+        } finally {
+          this.busy = false;
+          this.draw();
+        }
+      };
+    }
     for (const button of this.shadowRoot.querySelectorAll("[data-index]"))
       button.onclick = async () => {
         const item = items.find((a) => a.i === Number(button.dataset.index));
@@ -237,42 +269,51 @@ ${x && writable && h.states[target] ? `<button data-index="${i}">${t("mark_servi
           return;
         this.busy = true;
         button.disabled = true;
+        let attempted = false,
+          acknowledged = false;
         try {
-          if (r.remaining)
-            await h.callService(target.split(".")[0], "press", {
-              entity_id: target,
-            });
-          else if (r.usage)
-            await h.callService("input_number", "set_value", {
-              entity_id: target,
-              value: now,
-            });
-          else
-            await h.callService("input_datetime", "set_datetime", {
-              entity_id: target,
-              date,
-            });
-          try {
-            if (!storage) throw Error();
-            const records = JSON.parse(localStorage.getItem(key) || "[]");
-            records.unshift({
-              date,
-              name,
-              reference: r.reference || "",
-              cost: Number(r.cost) || 0,
-              reading: r.usage ? now : null,
-              target,
-            });
-            localStorage.setItem(key, JSON.stringify(records));
-          } catch {
-            this.logFailed = true;
-          }
-          this.draw();
+          this.logFailed = false;
+          const entry = {
+            id:
+              Date.now().toString(36) +
+              "-" +
+              Math.random().toString(36).slice(2),
+            date,
+            name,
+            reference: r.reference || "",
+            cost: Number(r.cost) || 0,
+            reading: r.usage ? now : null,
+            target,
+          };
+
+          await withJournalLock(key, () =>
+            recordService(localStorage, key, entry, async () => {
+              attempted = true;
+              if (r.remaining)
+                await h.callService(target.split(".")[0], "press", {
+                  entity_id: target,
+                });
+              else if (r.usage)
+                await h.callService("input_number", "set_value", {
+                  entity_id: target,
+                  value: now,
+                });
+              else
+                await h.callService("input_datetime", "set_datetime", {
+                  entity_id: target,
+                  date,
+                });
+              acknowledged = true;
+            }),
+          );
         } catch {
-          button.textContent = t("failed_retry");
+          // A rejected service is represented by the pending row. Failures
+          // before dispatch or after acknowledgement are storage failures.
+          this.logFailed = !attempted || acknowledged;
         } finally {
           this.busy = false;
           button.disabled = false;
+          this.draw();
         }
       };
   }

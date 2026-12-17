@@ -22,7 +22,7 @@ export function priority(items) {
 }
 export function annual(log, year) {
   return log
-    .filter((row) => row.date?.slice(0, 4) === String(year))
+    .filter((row) => !row.pending && row.date?.slice(0, 4) === String(year))
     .reduce((sum, row) => sum + (Number(row.cost) || 0), 0);
 }
 export function gauge(config, now, last, remaining) {

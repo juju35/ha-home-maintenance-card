@@ -36,5 +36,8 @@ export default {
   "optional_cumulative_meter": "Contor cumulativ opțional",
   "last_meter_reading": "Ultima citire",
   "title": "Titlu",
-  "language": "Limbă"
+  "language": "Limbă",
+  "verify_service": "Verifică revizia în Home Assistant înainte de înregistrare.",
+  "keep_cost": "Salvează cheltuiala",
+  "discard_cost": "Renunță la cheltuială"
 };

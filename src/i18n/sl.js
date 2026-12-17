@@ -36,5 +36,8 @@ export default {
   "optional_cumulative_meter": "Neobvezni skupni števec",
   "last_meter_reading": "Zadnji odčitek",
   "title": "Naslov",
-  "language": "Jezik"
+  "language": "Jezik",
+  "verify_service": "Pred vnosom stroška preverite servis v Home Assistant.",
+  "keep_cost": "Shrani strošek",
+  "discard_cost": "Zavrzi strošek"
 };

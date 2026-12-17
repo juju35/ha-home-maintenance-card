@@ -36,5 +36,8 @@ export default {
   "optional_cumulative_meter": "Необязательный накопительный счётчик",
   "last_meter_reading": "Последнее показание",
   "title": "Заголовок",
-  "language": "Язык"
+  "language": "Язык",
+  "verify_service": "Проверьте обслуживание в Home Assistant перед записью расхода.",
+  "keep_cost": "Записать расход",
+  "discard_cost": "Отменить расход"
 };

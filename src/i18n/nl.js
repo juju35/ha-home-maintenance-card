@@ -36,5 +36,8 @@ export default {
   "optional_cumulative_meter": "Optionele totaalteller",
   "last_meter_reading": "Laatste meterstand",
   "title": "Titel",
-  "language": "Taal"
+  "language": "Taal",
+  "verify_service": "Controleer het onderhoud in Home Assistant voordat je de kosten boekt.",
+  "keep_cost": "Kosten boeken",
+  "discard_cost": "Kosten negeren"
 };
