@@ -36,5 +36,8 @@ export default {
   "optional_cumulative_meter": "Opcioni zbirni brojač",
   "last_meter_reading": "Poslednje očitavanje",
   "title": "Naslov",
-  "language": "Jezik"
+  "language": "Jezik",
+  "verify_service": "Proverite servis u Home Assistant pre upisa troška.",
+  "keep_cost": "Upiši trošak",
+  "discard_cost": "Odbaci trošak"
 };

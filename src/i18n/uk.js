@@ -36,5 +36,8 @@ export default {
   "optional_cumulative_meter": "Необов’язковий накопичувальний лічильник",
   "last_meter_reading": "Останнє показання",
   "title": "Заголовок",
-  "language": "Мова"
+  "language": "Мова",
+  "verify_service": "Перевірте обслуговування в Home Assistant перед записом витрат.",
+  "keep_cost": "Зберегти витрати",
+  "discard_cost": "Відхилити витрати"
 };

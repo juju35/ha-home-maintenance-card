@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 - 2026-12-17
+
+### Fixes
+
+- Before updating a helper or pressing a reset button, the card saves a pending expense locally. If the browser cannot store it, the command is blocked. If confirmation is interrupted, check the device or helper in Home Assistant and choose **Keep expense** or **Discard expense**. Neither choice repeats the command. Pending expenses are excluded from annual totals and included in JSON exports.
+
 ## 1.0.0 - 2026-12-17
 
 ### Fixes

@@ -36,5 +36,8 @@ export default {
   "optional_cumulative_meter": "Izvēles kopējais skaitītājs",
   "last_meter_reading": "Pēdējais rādījums",
   "title": "Virsraksts",
-  "language": "Valoda"
+  "language": "Valoda",
+  "verify_service": "Pirms izdevumu saglabāšanas pārbaudiet apkopi Home Assistant.",
+  "keep_cost": "Saglabāt izdevumus",
+  "discard_cost": "Atmest izdevumus"
 };

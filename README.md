@@ -187,6 +187,8 @@ Illustration keys: ventilation, ac, pellet, softener, vacuum, purifier, coffee, 
 
 The annual total covers costs entered by successful card actions in this browser profile and HA user. The optional journal ID keeps the log stable when adding devices. Without it, the set of helpers identifies the register. Export JSON before clearing site data or changing journals. The log does not include manual changes made elsewhere. Helper values remain in Home Assistant.
 
+Before updating a helper or pressing a reset button, the card saves a pending expense locally. If the browser cannot store it, the command is blocked. If confirmation is interrupted, check the device or helper in Home Assistant and choose **Keep expense** or **Discard expense**. Neither choice repeats the command. Pending expenses are excluded from annual totals and included in JSON exports.
+
 ## Development
 
 ```bash
