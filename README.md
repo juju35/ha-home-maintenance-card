@@ -16,7 +16,7 @@ Rank service tasks by elapsed time, meter usage or remaining filter life with an
 
 A single date helper can track a ventilation filter. Add cumulative meters, remaining-life sensors and separate service helpers to manage several appliances in the same card.
 
-[![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-home-maintenance-card&category=plugin)
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-home-maintenance-card&category=plugin)
 
 | Card | Type | What it shows |
 |---|---|---|
@@ -54,15 +54,15 @@ Home Assistant 2024.8 or later. A dedicated date helper, a cumulative meter with
 
 ### Via the Marketplace (recommended)
 
-Once a release is available, use the button below to add the repository.
+Click the button below to add the repository directly:
 
 [![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-home-maintenance-card&category=plugin)
 
 Then click **Install**, and reload your browser when the Marketplace asks you to.
 
-You can also add it by URL.
+Or manually:
 
-1. Open **Settings → Marketplace → Add from link** (top right, requires a GitHub account connected)
+1. Open **Settings → Marketplace → Add from link** (top right; this needs a GitHub account connected)
 2. Add `https://github.com/juju35/ha-home-maintenance-card` — Type: **Dashboard**
 3. Open **Home Maintenance Card** and click **Install**
 4. Clear your browser cache and refresh
@@ -70,8 +70,6 @@ You can also add it by URL.
 The Marketplace registers `/local/community/ha-home-maintenance-card/home-maintenance-card.js` for you.
 
 ### Manual
-
-Before the first release, follow [Development](#development) and use the contents of `dist/` in step 2.
 
 1. Download `home-maintenance-card.js` and the `home-maintenance-card.i18n.*.js` translation files from the [latest release](https://github.com/juju35/ha-home-maintenance-card/releases/latest)
 2. Copy them all to `/config/www/` (without the translation files, the cards show in English)
@@ -157,18 +155,18 @@ items:
 
 ## Screenshots
 
+### Animations
+
+| State | Light | Dark |
+|---|---|---|
+| Equipment queue — toolbox lid glint, pulsing due gauge, spinning ventilation turbine and AC airflow | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/maintenance.gif" alt="Home Maintenance animated" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/maintenance-dark.gif" alt="Home Maintenance animated, dark" width="400"> |
+
 ### Home Maintenance
 
 | Light | Dark |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/card.png" alt="Home Maintenance" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/card-dark.png" alt="Home Maintenance, dark" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/card-narrow.png" alt="Home Maintenance narrow" width="280"> | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/card-narrow-dark.png" alt="Home Maintenance narrow, dark" width="280"> |
-
-### Animations
-
-| Light | Dark |
-|---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/maintenance.gif" alt="Home Maintenance animated" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/maintenance-dark.gif" alt="Home Maintenance animated, dark" width="400"> |
 
 ## How it works
 
@@ -192,22 +190,22 @@ The annual total covers costs entered by successful card actions in this browser
 ## Development
 
 ```bash
-npm ci
+npm install
 npm run build        # bundles src/ into dist/home-maintenance-card.js (+ one translation file per language)
 npm run check        # builds and checks the card (run in CI)
 npm test             # unit tests (node --test)
-npx playwright install chromium
-npm run screenshots  # renders mock states in both themes
-python3 scripts/check_screenshots.py
+npm run screenshots  # renders the cards (and GIF animations, needs ffmpeg) with mock data into screenshots/
 ```
 
-The ES modules are listed in [src/index.js](src/index.js). [scripts/bundle.mjs](scripts/bundle.mjs) assembles the dashboard resource and [scripts/i18n-split.mjs](scripts/i18n-split.mjs) generates the language files. The browser only requests the translation it needs. CI builds the files from source. Generated `dist/` files stay out of Git.
+The source is split into ES modules under `src/` (entry `src/index.js`); `npm run build` assembles them (`scripts/bundle.mjs`) into the single file the Marketplace serves, and `scripts/i18n-split.mjs` extracts the 21 non-English translation tables.
+
+`dist/` is not committed: `npm run build` creates it locally, CI builds it on every push, and the release workflow attaches the built files to the release, which is where the Marketplace installs it from. The screenshots are rendered by the **Screenshots** workflow on pull requests and committed to the pull request's branch as `juju35-screenshots[bot]`: do not edit or commit them by hand.
 
 ### Releasing
 
-1. Update the version in `package.json` and `package-lock.json`.
-2. Document the version in [CHANGELOG.md](CHANGELOG.md).
-3. Run the checks and attach `home-maintenance-card.js` and all 21 `home-maintenance-card.i18n.*.js` files to the matching release.
+1. Bump `version` in `package.json` (and `package-lock.json`, with `npm install`)
+2. Add a `## <version>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-home-maintenance-card/blob/main/CHANGELOG.md)
+3. Merge a `feat` or `fix` pull request: the **Release** workflow builds the card, creates the tag and the GitHub release with the changelog sections as notes, and attaches `home-maintenance-card.js` and its translation files
 
 ## Translations
 
@@ -250,12 +248,14 @@ Contributions for additional languages are welcome!
 
 ## Credits
 
-Shared card tooling and layout conventions from [juju35’s Water Softener Card](https://github.com/juju35/ha-water-softener-card).
+Icons from [Material Design Icons](https://pictogrammers.com/library/mdi/).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/juju35/ha-home-maintenance-card/blob/main/LICENSE)
 
 ## Support
+
+If you find this project useful, you can support its development:
 
 <a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
