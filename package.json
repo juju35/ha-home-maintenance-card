@@ -1,6 +1,6 @@
 {
   "name": "ha-home-maintenance-card",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Track service intervals in days or cumulative usage and record completed maintenance.",
   "private": true,
   "type": "module",

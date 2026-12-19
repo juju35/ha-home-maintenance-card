@@ -4,7 +4,7 @@ import {
   recordService,
   withJournalLock,
 } from "./journal.js";
-import { artwork, equipment } from "./artwork.js";
+import { backdrop, artwork, equipment } from "./artwork.js";
 import { tag, fields, defaults } from "./core.js";
 import { esc, numeric, languageFor } from "./helpers.js";
 import { STRINGS } from "./i18n/strings.js";
@@ -208,7 +208,7 @@ ${x && writable && h.states[target] ? `<button data-index="${i}" ${!storage || p
         : `${headline} ${t("left_alt")}`
       : headline;
     const html = `<ha-card style="--c:${x ? color : "var(--secondary-text-color,#808890)"}"><style>${styles()}</style>
-    <div class="hdr ${night ? "night" : ""}"><div class="ground"></div>
+    <div class="hdr ${night ? "night" : ""}">${backdrop()}<div class="ground"></div>
     ${artwork(progress)}
     <div class="head"><div class="badge-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 4a6 6 0 0 0-5 8L2 19l3 3 7-7a6 6 0 0 0 8-7l-4 4-4-4 4-4Z"/></svg></div>
     <div class="titles"><div class="name" title="${esc(title)}">${esc(title)}</div><div class="sub">${esc(subtitle)}</div><div class="pill">${esc(status)}</div></div></div></div>

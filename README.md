@@ -159,7 +159,7 @@ items:
 
 | State | Light | Dark |
 |---|---|---|
-| Equipment queue — toolbox lid glint, pulsing due gauge, spinning ventilation turbine and AC airflow | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/maintenance.gif" alt="Home Maintenance animated" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/maintenance-dark.gif" alt="Home Maintenance animated, dark" width="400"> |
+| Service due — swinging tools and calendar, pulsing red mark, wiggling wrench, blinking alarm LED, pulsing due gauge and equipment animations | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/maintenance.gif" alt="Home Maintenance animated" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/screenshots/maintenance-dark.gif" alt="Home Maintenance animated, dark" width="400"> |
 
 ### Home Maintenance
 
