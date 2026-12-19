@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-19
+
+### Features
+
+- Illustrated header workshop: pegboard wall with hanging tools, a wall calendar marked green / amber / red with the service status, a wrench that wiggles when service is due, a status LED on the toolbox, a workbench ground bar and a longer title before truncation.
+- Header animations loop seamlessly over 4 s (negative delays, periods dividing 4 s); README GIFs now cover the full loop.
+
 ## 1.0.1 - 2026-12-17
 
 ### Fixes
