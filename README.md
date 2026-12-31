@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-home-maintenance-card/main/images/icon.svg" alt="Home Maintenance Card" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-home-maintenance-card">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 Rank service tasks by elapsed time, meter usage or remaining filter life with an illustrated Lovelace card for Home Assistant. Record confirmed service actions in dedicated Home Assistant helpers. Track parts, export the local log and compare annual costs with a budget.
 
 A single date helper can track a ventilation filter. Add cumulative meters, remaining-life sensors and separate service helpers to manage several appliances in the same card.
