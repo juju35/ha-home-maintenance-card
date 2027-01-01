@@ -2,6 +2,7 @@ export const VERSION = "__VERSION__";
 export const tag = "home-maintenance-card";
 export const fields = [
   ["language", "language", "language"],
+  ["animations", "animations", "boolean"],
   ["items", "equipment_list", "object"],
   ["reference", "part_reference"],
   ["cost", "cost_per_service", "number", 0],

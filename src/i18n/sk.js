@@ -36,6 +36,7 @@ export default {
   "optional_cumulative_meter": "Voliteľné súčtové meradlo",
   "last_meter_reading": "Posledný odpočet",
   "title": "Názov",
+  "animations": "Animácie",
   "language": "Jazyk",
   "verify_service": "Pred uložením výdavku overte údržbu v Home Assistant.",
   "keep_cost": "Uložiť výdavok",
