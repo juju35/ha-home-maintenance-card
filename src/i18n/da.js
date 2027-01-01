@@ -36,6 +36,7 @@ export default {
   "optional_cumulative_meter": "Valgfri samlet tæller",
   "last_meter_reading": "Sidste målerstand",
   "title": "Titel",
+  "animations": "Animationer",
   "language": "Sprog",
   "verify_service": "Kontrollér service i Home Assistant før registrering.",
   "keep_cost": "Gem udgift",

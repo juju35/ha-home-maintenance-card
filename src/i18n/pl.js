@@ -36,6 +36,7 @@ export default {
   "optional_cumulative_meter": "Opcjonalny licznik sumaryczny",
   "last_meter_reading": "Ostatni odczyt",
   "title": "Tytuł",
+  "animations": "Animacje",
   "language": "Język",
   "verify_service": "Sprawdź serwis w Home Assistant przed zapisaniem wydatku.",
   "keep_cost": "Zapisz wydatek",

@@ -36,6 +36,7 @@ export default {
   "optional_cumulative_meter": "Optional cumulative meter",
   "last_meter_reading": "Last meter reading",
   "title": "Title",
+  "animations": "Animations",
   "language": "Language",
   "verify_service": "Check the service in Home Assistant before recording this expense.",
   "keep_cost": "Keep expense",

@@ -36,6 +36,7 @@ export default {
   "optional_cumulative_meter": "Opcionális összesítő számláló",
   "last_meter_reading": "Utolsó mérőállás",
   "title": "Cím",
+  "animations": "Animációk",
   "language": "Nyelv",
   "verify_service": "A költség rögzítése előtt ellenőrizze a karbantartást a Home Assistantban.",
   "keep_cost": "Költség mentése",

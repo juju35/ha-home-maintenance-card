@@ -36,6 +36,7 @@ export default {
   "optional_cumulative_meter": "Valfri totalräknare",
   "last_meter_reading": "Senaste mätarställning",
   "title": "Rubrik",
+  "animations": "Animationer",
   "language": "Språk",
   "verify_service": "Kontrollera servicen i Home Assistant innan du registrerar utgiften.",
   "keep_cost": "Spara utgift",

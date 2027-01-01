@@ -36,6 +36,7 @@ export default {
   "optional_cumulative_meter": "Contador acumulado opcional",
   "last_meter_reading": "Última lectura",
   "title": "Título",
+  "animations": "Animaciones",
   "language": "Idioma",
   "verify_service": "Comprueba el mantenimiento en Home Assistant antes de registrar el gasto.",
   "keep_cost": "Registrar gasto",

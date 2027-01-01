@@ -36,6 +36,7 @@ export default {
   "optional_cumulative_meter": "Compteur cumulatif (facultatif)",
   "last_meter_reading": "Index au dernier entretien",
   "title": "Titre",
+  "animations": "Animations",
   "language": "Langue",
   "verify_service": "Vérifiez l’entretien dans Home Assistant avant de valider la dépense.",
   "keep_cost": "Valider la dépense",

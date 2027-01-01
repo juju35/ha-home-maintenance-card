@@ -141,6 +141,7 @@ items:
 | `currency` | HA currency or EUR | Display currency |
 | `journal` | Set of helpers | Stable ID for the local log |
 | `language` | Auto | Override the Home Assistant language. See [Translations](#translations). |
+| `animations` | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 
 ### Equipment types
 

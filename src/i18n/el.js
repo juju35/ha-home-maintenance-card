@@ -36,6 +36,7 @@ export default {
   "optional_cumulative_meter": "Προαιρετικός αθροιστικός μετρητής",
   "last_meter_reading": "Τελευταία ένδειξη",
   "title": "Τίτλος",
+  "animations": "Κινούμενα σχέδια",
   "language": "Γλώσσα",
   "verify_service": "Ελέγξτε τη συντήρηση στο Home Assistant πριν καταγράψετε τη δαπάνη.",
   "keep_cost": "Καταγραφή δαπάνης",

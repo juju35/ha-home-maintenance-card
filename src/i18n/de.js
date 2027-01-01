@@ -36,6 +36,7 @@ export default {
   "optional_cumulative_meter": "Optionaler Gesamtzähler",
   "last_meter_reading": "Letzter Zählerstand",
   "title": "Titel",
+  "animations": "Animationen",
   "language": "Sprache",
   "verify_service": "Wartung vor dem Buchen in Home Assistant prüfen.",
   "keep_cost": "Ausgabe buchen",
